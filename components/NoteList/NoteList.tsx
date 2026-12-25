@@ -30,7 +30,7 @@ function NoteList({ notes }: NoteListProps) {
             <Link
               href={`/notes/${note.id}`}
               scroll={false}
-              className={css.detailsLink}
+              className={css.link}
             >
               View details
             </Link>

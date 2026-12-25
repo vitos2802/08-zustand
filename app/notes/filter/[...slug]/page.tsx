@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Metadata } from "next";
 import {
   dehydrate,
   QueryClient,
@@ -10,6 +11,30 @@ import { fetchNotes } from "@/lib/api";
 type NotesPageProps = {
   params: Promise<{ slug: string[] }>;
 };
+
+export async function generateMetadata({
+  params,
+}: NotesPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const tag = slug[0] === "all" ? "" : slug[0];
+  return {
+    title: `NoteHub App - ${tag || "All"}`,
+    description: `Notes filtered by ${tag || "all"} tags`,
+    openGraph: {
+      title: `NoteHub App - ${tag || "All"}`,
+      description: `Notes filtered by ${tag || "all"} tags`,
+      url: "https://notehub.com/",
+      images: [
+        {
+          url: "/https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          width: 1200,
+          height: 630,
+          alt: "NoteHub App Open Graph Image",
+        },
+      ],
+    },
+  };
+}
 
 export default function NotesPage({ params }: NotesPageProps) {
   return (

@@ -1,8 +1,36 @@
 import { Suspense } from "react";
+import { Metadata } from "next";
 import { dehydrate, QueryClient } from "@tanstack/react-query";
 import { fetchNoteById } from "@/lib/api";
 import NoteDetailsClient from "./NoteDetails.client";
 import { Note } from "@/types/note";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const note = await fetchNoteById(id);
+
+  return {
+    title: `NoteHub App - ${note.title}`,
+    description: `Details for note: ${note.title}`,
+    openGraph: {
+      title: `NoteHub App - ${note.title}`,
+      description: `Details for note: ${note.title}`,
+      url: `https://notehub.com/notes/${id}`,
+      images: [
+        {
+          url: "/https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          width: 1200,
+          height: 630,
+          alt: "NoteHub App Open Graph Image",
+        },
+      ],
+    },
+  };
+}
 
 export default function NoteDetailsPage({
   params,

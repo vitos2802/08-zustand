@@ -2,14 +2,15 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import Link from "next/link";
 import { useDebouncedCallback } from "use-debounce";
 import { fetchNotes } from "@/lib/api";
 import css from "./NotesPage.module.css";
 
 import NoteList from "@/components/NoteList/NoteList";
 import Pagination from "@/components/Pagination/Pagination";
-import Modal from "@/components/Modal/Modal";
-import NoteForm from "@/components/NoteForm/NoteForm";
+// import Modal from "@/components/Modal/Modal";
+// import NoteForm from "@/components/NoteForm/NoteForm";
 import SearchBox from "@/components/SearchBox/SearchBox";
 
 type NotesClientProps = {
@@ -20,7 +21,7 @@ function NotesContent({ tag }: NotesClientProps) {
   const [query, setQuery] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [page, setPage] = useState(1);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  //   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   const debouncedSearch = useDebouncedCallback((value: string) => {
     setQuery(value);
@@ -52,15 +53,9 @@ function NotesContent({ tag }: NotesClientProps) {
             total_pages={data.totalPages}
           />
         )}
-        <button
-          type="button"
-          className={css.button}
-          onClick={() => {
-            setIsCreateModalOpen(true);
-          }}
-        >
+        <Link href="/notes/action/create" className={css.button}>
           Create note +
-        </button>
+        </Link>
       </header>
       {isSuccess && data.notes.length > 0 && <NoteList notes={data.notes} />}
       {isSuccess && data.notes.length === 0 && (
@@ -68,11 +63,11 @@ function NotesContent({ tag }: NotesClientProps) {
           {query ? "No notes match your search." : "No notes yet."}
         </p>
       )}
-      {isCreateModalOpen && (
+      {/* {isCreateModalOpen && (
         <Modal onClose={() => setIsCreateModalOpen(false)}>
           <NoteForm onClose={() => setIsCreateModalOpen(false)} />
         </Modal>
-      )}
+      )} */}
     </div>
   );
 }
