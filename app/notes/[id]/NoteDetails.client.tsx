@@ -2,11 +2,12 @@
 
 import { HydrationBoundary, useQuery } from "@tanstack/react-query";
 import { type DehydratedState } from "@tanstack/react-query";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { fetchNoteById } from "@/lib/api";
 import css from "./NoteDetails.module.css";
 
 function NoteDetailsContent() {
+  const router = useRouter();
   const { id } = useParams<{ id: string }>();
   const {
     data: note,
@@ -29,7 +30,7 @@ function NoteDetailsContent() {
   return (
     <main className={css.main}>
       <div className={css.container}>
-        <button className={css.backBtn} onClick={() => window.history.back()}>
+        <button className={css.backBtn} onClick={() => router.back()}>
           &larr; Back
         </button>
       </div>
