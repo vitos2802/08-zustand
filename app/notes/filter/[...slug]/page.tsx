@@ -23,10 +23,10 @@ export async function generateMetadata({
     openGraph: {
       title: `NoteHub App - ${tag || "All"}`,
       description: `Notes filtered by ${tag || "all"} tags`,
-      url: "https://notehub.com/",
+      url: `https://08-zustand-kappa-livid.vercel.app/notes/filter/${tag || "all"}`,
       images: [
         {
-          url: "/https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
           width: 1200,
           height: 630,
           alt: "NoteHub App Open Graph Image",

@@ -29,6 +29,11 @@ function NoteDetailsContent() {
   return (
     <main className={css.main}>
       <div className={css.container}>
+        <button className={css.backBtn} onClick={() => window.history.back()}>
+          &larr; Back
+        </button>
+      </div>
+      <div className={css.container}>
         <div className={css.item}>
           <div className={css.header}>
             <h2>{note.title}</h2>

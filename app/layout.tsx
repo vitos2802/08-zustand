@@ -18,10 +18,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NoteHub App",
     description: "A simple notes app built with Next.js",
-    url: "https://notehub.com/",
+    url: "https://08-zustand-kappa-livid.vercel.app/",
     images: [
       {
-        url: "/https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
         width: 1200,
         height: 630,
         alt: "NoteHub App Open Graph Image",

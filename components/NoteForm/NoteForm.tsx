@@ -18,7 +18,7 @@ function NoteForm() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["notes"] });
       clearDraft();
-      router.push("/notes/filter/all");
+      router.back();
     },
   });
 
@@ -46,7 +46,7 @@ function NoteForm() {
     createNoteMutation.mutate({ title, content, tag: tag });
   }
 
-  const handleCancel = () => router.push("/notes/filter/all");
+  const handleCancel = () => router.back();
 
   return (
     <form className={css.form}>
@@ -86,6 +86,7 @@ function NoteForm() {
           className={css.select}
           defaultValue={draft?.tag || NOTE_TAGS[0]}
           required
+          onChange={handleChange}
         >
           {NOTE_TAGS.map((tag) => (
             <option key={tag} value={tag}>

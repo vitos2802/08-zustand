@@ -15,14 +15,14 @@ export async function generateMetadata({
 
   return {
     title: `NoteHub App - ${note.title}`,
-    description: `Details for note: ${note.title}`,
+    description: `Details for note: ${note.content}`,
     openGraph: {
       title: `NoteHub App - ${note.title}`,
-      description: `Details for note: ${note.title}`,
-      url: `https://notehub.com/notes/${id}`,
+      description: `Details for note: ${note.content}`,
+      url: `https://08-zustand-kappa-livid.vercel.app/notes/${id}`,
       images: [
         {
-          url: "/https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
           width: 1200,
           height: 630,
           alt: "NoteHub App Open Graph Image",
