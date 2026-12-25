@@ -15,10 +15,10 @@ export async function generateMetadata({
 
   return {
     title: `NoteHub App - ${note.title}`,
-    description: `Details for note: ${note.content}`,
+    description: `Details for note: ${note.content.slice(0, 100)}...`,
     openGraph: {
       title: `NoteHub App - ${note.title}`,
-      description: `Details for note: ${note.content}`,
+      description: `Details for note: ${note.content.slice(0, 100)}...`,
       url: `https://08-zustand-kappa-livid.vercel.app/notes/${id}`,
       images: [
         {
